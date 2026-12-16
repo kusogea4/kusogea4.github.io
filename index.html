@@ -1,15 +1,196 @@
 <!DOCTYPE html>
-<html lang="ja">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>クソゲーの館</title>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3524533690000279"
-     crossorigin="anonymous"></script>
-</head>
-<body>
-<h1>クソゲーの館</h1>
-<p>管理人が作った謎のゲームを公開しています。</p>
-<p><a href="https://kusogea4.github.io/kusoge-no-yakata/">クソゲーの館へ行く</a></p>
-</body>
-</html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>クソゲーの館｜理不尽だけど勝てる短いブラウザゲーム集</title><meta name="description" content="理不尽だけどタイミングが合えば勝てる短いブラウザゲーム集。スマホでそのまま遊べます。">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3524533690000279" crossorigin="anonymous"></script><meta name="color-scheme" content="dark"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Yusei+Magic&display=swap" rel="stylesheet"><style>
+:root{--ink:#0b0114;--txt:#efffcf;--mut:#cdbcf0;--acid:#8dff00;--toxic:#39ff6a;--mag:#ff2bd6;--pur:#7b2bff;--cyan:#00e5ff;--yel:#eaff00;--red:#ff2b4e}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"Hiragino Sans","Hiragino Maru Gothic ProN","Noto Sans JP",sans-serif;color:var(--txt);line-height:1.85;font-size:16px;overflow-x:hidden;background:
+ radial-gradient(circle at 12% 8%,rgba(141,255,0,.14) 0 90px,transparent 91px),
+ radial-gradient(circle at 88% 22%,rgba(255,43,214,.13) 0 120px,transparent 121px),
+ radial-gradient(circle at 78% 68%,rgba(57,255,106,.10) 0 100px,transparent 101px),
+ radial-gradient(circle at 6% 82%,rgba(123,43,255,.20) 0 130px,transparent 131px),
+ radial-gradient(rgba(141,255,0,.16) 1.6px,transparent 1.7px),
+ linear-gradient(175deg,#1d0536 0%,#12041f 42%,#0a2412 100%);
+ background-size:auto,auto,auto,auto,26px 26px,auto;background-attachment:fixed}
+::selection{background:var(--mag);color:#fff}
+a{color:var(--cyan)}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+/* 警告テープ（毒） */
+.tape{background:repeating-linear-gradient(-45deg,var(--acid) 0 26px,var(--ink) 26px 52px);overflow:hidden;white-space:nowrap;border-block:3px solid var(--ink);box-shadow:0 0 18px rgba(141,255,0,.45)}
+.tape span{display:inline-block;background:var(--ink);color:var(--acid);font-family:"Dela Gothic One",sans-serif;font-size:13px;letter-spacing:.14em;padding:5px 14px;margin:5px 0 5px 18px;transform:rotate(-.4deg);text-shadow:0 0 8px rgba(141,255,0,.9)}
+header.site{position:sticky;top:0;z-index:20;background:rgba(11,1,20,.96);border-bottom:4px solid var(--acid);box-shadow:0 4px 0 rgba(255,43,214,.55),0 10px 24px rgba(141,255,0,.18)}
+header.site::before{content:"";display:block;height:9px;background:repeating-linear-gradient(-45deg,var(--acid) 0 18px,var(--ink) 18px 36px)}
+header.site::after{content:"";position:absolute;left:0;right:0;top:100%;height:16px;pointer-events:none;background:radial-gradient(circle at 10px -4px,var(--acid) 9px,transparent 10px);background-size:34px 16px;background-repeat:repeat-x;opacity:.9;filter:drop-shadow(0 3px 4px rgba(141,255,0,.5))}
+.nav{max-width:1080px;margin:auto;display:flex;align-items:center;gap:18px;padding:10px 18px 12px}
+.logo{font-family:"Dela Gothic One",sans-serif;font-size:23px;color:var(--acid);text-decoration:none;letter-spacing:.02em;transform:rotate(-1.2deg);text-shadow:2.5px 2.5px 0 var(--mag),0 0 14px rgba(141,255,0,.65)}
+.logo b{color:var(--mag);text-shadow:2.5px 2.5px 0 var(--pur),0 0 14px rgba(255,43,214,.8)}
+.nav nav{margin-left:auto;display:flex;gap:8px;font-size:13.5px;font-weight:800}
+.nav nav a{color:var(--txt);background:#2a0a45;text-decoration:none;padding:4px 12px;border:2.5px solid var(--acid);border-radius:4px;box-shadow:3px 3px 0 var(--mag)}
+.nav nav a:nth-child(odd){transform:rotate(-1deg)}.nav nav a:nth-child(even){transform:rotate(.8deg)}
+.nav nav a:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--mag)}
+/* ヒーロー（毒沼） */
+.hero{position:relative;overflow:hidden;border-bottom:4px solid var(--ink);background:
+ radial-gradient(ellipse 62% 46% at 88% 108%,rgba(141,255,0,.5),transparent 70%),
+ radial-gradient(circle at 90% 8%,rgba(255,43,214,.42) 0 84px,transparent 85px),
+ radial-gradient(circle at 3% 92%,rgba(57,255,106,.4) 0 64px,transparent 65px),
+ repeating-linear-gradient(-45deg,rgba(141,255,0,.05) 0 14px,transparent 14px 28px),
+ linear-gradient(150deg,#3a0070,#170333 52%,#0a2e12)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:34px;pointer-events:none;background:radial-gradient(circle at 14px -6px,var(--acid) 13px,transparent 14px);background-size:46px 34px;background-repeat:repeat-x;opacity:.85;filter:drop-shadow(0 4px 6px rgba(141,255,0,.55))}
+.bubbles{position:absolute;inset:0;pointer-events:none}
+.bubbles span{position:absolute;bottom:-70px;border-radius:50%;border:2.5px solid rgba(141,255,0,.75);background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.85) 0 12%,rgba(141,255,0,.18) 42%,rgba(255,43,214,.14) 100%);box-shadow:inset 0 0 12px rgba(141,255,0,.45),0 0 14px rgba(141,255,0,.35);animation:rise 9s linear infinite}
+.bubbles span:nth-child(1){left:6%;width:34px;height:34px;animation-duration:8s}
+.bubbles span:nth-child(2){left:16%;width:18px;height:18px;animation-duration:6.5s;animation-delay:1.4s;border-color:rgba(255,43,214,.8)}
+.bubbles span:nth-child(3){left:47%;width:26px;height:26px;animation-duration:10s;animation-delay:.6s}
+.bubbles span:nth-child(4){left:63%;width:14px;height:14px;animation-duration:5.8s;animation-delay:2.2s}
+.bubbles span:nth-child(5){left:76%;width:44px;height:44px;animation-duration:11s;animation-delay:.2s;border-color:rgba(0,229,255,.75)}
+.bubbles span:nth-child(6){left:88%;width:22px;height:22px;animation-duration:7.4s;animation-delay:3s}
+.bubbles span:nth-child(7){left:33%;width:12px;height:12px;animation-duration:5.2s;animation-delay:1s;border-color:rgba(255,43,214,.8)}
+.bubbles span:nth-child(8){left:95%;width:16px;height:16px;animation-duration:6.8s;animation-delay:2.8s}
+@keyframes rise{0%{transform:translate(0,0) scale(1);opacity:0}12%{opacity:1}50%{transform:translate(14px,-46vh) scale(1.06)}100%{transform:translate(-10px,-92vh) scale(1.12);opacity:0}}
+.hero-in{position:relative;z-index:2;max-width:1080px;margin:auto;padding:58px 20px 64px}
+.badge{display:inline-block;background:var(--acid);color:#16002b;font-family:"Dela Gothic One",sans-serif;font-size:14px;padding:6px 16px;border:3px solid var(--ink);border-radius:4px;box-shadow:4px 4px 0 var(--mag),0 0 18px rgba(141,255,0,.6);transform:rotate(-2.5deg)}
+h1{font-family:"Dela Gothic One",sans-serif;font-size:clamp(40px,8.5vw,76px);line-height:1.14;margin:20px 0 16px;letter-spacing:.01em;color:#f4ffd6;text-shadow:4px 4px 0 var(--pur),8px 8px 0 rgba(11,1,20,.95),0 0 26px rgba(141,255,0,.55)}
+h1 .red{color:var(--acid);display:inline-block;transform:rotate(-1deg);text-shadow:4px 4px 0 var(--mag),8px 8px 0 rgba(11,1,20,.95),0 0 30px rgba(141,255,0,.85)}
+.lead{font-size:clamp(16px,2.6vw,19.5px);max-width:720px;font-weight:700;color:var(--txt);background:rgba(20,0,43,.82);border:3px solid var(--acid);border-radius:6px;padding:14px 18px;box-shadow:5px 5px 0 var(--mag),0 0 22px rgba(141,255,0,.28);transform:rotate(-.4deg)}
+.cta{display:inline-block;margin-top:22px;background:linear-gradient(160deg,#ff2bd6,#b400c8);color:#fff;text-decoration:none;font-family:"Dela Gothic One",sans-serif;font-size:19px;padding:15px 30px;border-radius:8px;border:3.5px solid var(--acid);box-shadow:6px 6px 0 var(--ink),0 0 26px rgba(255,43,214,.75);transform:rotate(-1deg);animation:pulse 2.4s ease-in-out infinite}
+.cta:active{transform:translate(4px,4px) rotate(-1deg);box-shadow:2px 2px 0 var(--ink)}
+@keyframes pulse{0%,100%{box-shadow:6px 6px 0 var(--ink),0 0 18px rgba(255,43,214,.55)}50%{box-shadow:6px 6px 0 var(--ink),0 0 36px rgba(255,43,214,.95)}}
+/* スタンプ */
+.stamp{position:absolute;font-family:"Dela Gothic One",sans-serif;color:var(--mag);border:4px double var(--mag);border-radius:8px;padding:6px 14px;background:rgba(11,1,20,.55);letter-spacing:.08em;pointer-events:none;text-shadow:0 0 12px rgba(255,43,214,.9);box-shadow:0 0 18px rgba(255,43,214,.35)}
+.stamp.s1{top:34px;right:4%;font-size:clamp(17px,3vw,26px);transform:rotate(9deg)}
+.stamp.s2{bottom:52px;right:9%;font-size:clamp(14px,2.4vw,20px);transform:rotate(-7deg);color:var(--acid);border-color:var(--acid);text-shadow:0 0 12px rgba(141,255,0,.9)}
+/* 手書きツッコミ吹き出し */
+.tsukkomi{position:absolute;right:5%;top:118px;font-family:"Yusei Magic",sans-serif;font-size:clamp(19px,3vw,27px);color:#16002b;background:var(--acid);border:3px solid var(--ink);border-radius:999px;padding:8px 22px;margin:0;transform:rotate(3deg);box-shadow:4px 4px 0 var(--mag),0 0 20px rgba(141,255,0,.6)}
+.tsukkomi::after{content:"";position:absolute;left:26px;bottom:-13px;border:7px solid transparent;border-top:10px solid var(--ink);border-left:4px solid var(--ink)}
+main{max-width:1080px;margin:auto;padding:44px 18px 64px}
+h2{position:relative;font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:clamp(23px,5vw,34px);line-height:1.35;margin:56px 0 16px;display:inline-block;background:linear-gradient(160deg,var(--acid),#4dff3d);color:#16002b;padding:8px 20px 10px;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--mag),0 0 24px rgba(141,255,0,.5);transform:rotate(-.7deg);scroll-margin-top:110px}
+h2::after{content:"";position:absolute;left:6px;right:6px;top:100%;height:15px;pointer-events:none;background:radial-gradient(circle at 9px -4px,var(--acid) 8px,transparent 9px);background-size:30px 15px;background-repeat:repeat-x;filter:drop-shadow(0 3px 3px rgba(141,255,0,.5))}
+h2:first-child{margin-top:0}
+.sub{color:var(--mut);font-weight:700;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:24px;margin:28px 0}
+.card{position:relative;color:var(--txt);background:linear-gradient(165deg,#2e0b4d,#170333 70%);border:3.5px solid var(--acid);border-radius:12px;padding:30px 18px 18px;box-shadow:6px 6px 0 var(--ink),0 0 20px rgba(141,255,0,.28);display:flex;flex-direction:column;gap:9px}
+.card::before{content:"";position:absolute;left:8px;right:8px;top:0;height:16px;pointer-events:none;background:radial-gradient(circle at 10px -5px,var(--acid) 9px,transparent 10px);background-size:34px 16px;background-repeat:repeat-x;opacity:.95}
+.grid .card:nth-child(odd){transform:rotate(-.7deg)}
+.grid .card:nth-child(even){transform:rotate(.6deg) translateY(4px);border-color:var(--mag);box-shadow:6px 6px 0 var(--ink),0 0 20px rgba(255,43,214,.32)}
+.grid .card:nth-child(even)::before{background:radial-gradient(circle at 10px -5px,var(--mag) 9px,transparent 10px);background-size:34px 16px;background-repeat:repeat-x}
+.grid .card:nth-child(3n){border-color:var(--cyan);box-shadow:6px 6px 0 var(--ink),0 0 20px rgba(0,229,255,.3)}
+.grid .card:nth-child(3n)::before{background:radial-gradient(circle at 10px -5px,var(--cyan) 9px,transparent 10px);background-size:34px 16px;background-repeat:repeat-x}
+.card .emoji{font-size:38px;line-height:1;width:66px;height:66px;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#eaffb0,var(--acid) 62%,#3fae00);border:3px dashed var(--mag);border-radius:50%;transform:rotate(-6deg);box-shadow:0 0 18px rgba(141,255,0,.55)}
+.tag{align-self:flex-start;font-size:12px;font-weight:900;color:#16002b;padding:2px 12px;border-radius:3px;border:2.5px solid var(--ink);transform:rotate(-2deg);box-shadow:2.5px 2.5px 0 var(--ink)}
+.card h3{margin:2px 0;font-size:19.5px;line-height:1.45;font-weight:900;color:#f4ffd6}
+.card p{margin:0;color:#e6dcff;font-size:14.5px;line-height:1.75;flex:1}
+.card .links{display:flex;gap:10px;margin-top:8px}
+.btn{flex:1;text-align:center;text-decoration:none;font-weight:900;border:3px solid var(--ink);border-radius:8px;padding:9px 6px;color:#16002b;background:linear-gradient(160deg,var(--acid),#57e800);box-shadow:3.5px 3.5px 0 var(--mag),0 0 14px rgba(141,255,0,.45)}
+.btn.ghost{background:rgba(123,43,255,.22);color:var(--txt);border-color:var(--cyan);box-shadow:3.5px 3.5px 0 rgba(0,229,255,.55)}
+.btn:active{transform:translate(2.5px,2.5px);box-shadow:1px 1px 0 var(--ink)}
+.panel{position:relative;color:var(--txt);background:linear-gradient(165deg,#2a0a45,#15022b 75%);border:3.5px solid var(--mag);border-radius:12px;padding:30px 28px 26px;box-shadow:7px 7px 0 var(--ink),0 0 24px rgba(255,43,214,.3);margin:28px 0;transform:rotate(-.25deg)}
+.panel::before{content:"";position:absolute;top:-14px;left:44px;width:110px;height:26px;background:rgba(141,255,0,.8);border-inline:2px dashed rgba(11,1,20,.5);transform:rotate(-4deg);box-shadow:0 0 14px rgba(141,255,0,.55)}
+.panel p{margin:.7em 0}
+.panel b{color:#fff;background:linear-gradient(transparent 55%,rgba(255,43,214,.65) 55%)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-top:28px}
+.rule{position:relative;color:var(--txt);background:linear-gradient(165deg,#123a1c,#0a1f10 75%);border:3.5px solid var(--toxic);border-radius:12px;padding:28px 22px 22px;box-shadow:6px 6px 0 var(--ink),0 0 20px rgba(57,255,106,.32)}
+.rule::before{content:"";position:absolute;left:8px;right:8px;top:0;height:15px;pointer-events:none;background:radial-gradient(circle at 10px -5px,var(--toxic) 9px,transparent 10px);background-size:34px 15px;background-repeat:repeat-x}
+.cols .rule:nth-child(1){transform:rotate(-.8deg)}.cols .rule:nth-child(2){transform:rotate(.5deg) translateY(5px);border-color:var(--mag);background:linear-gradient(165deg,#3a0a4d,#1c0330 75%);box-shadow:6px 6px 0 var(--ink),0 0 20px rgba(255,43,214,.32)}
+.cols .rule:nth-child(2)::before{background:radial-gradient(circle at 10px -5px,var(--mag) 9px,transparent 10px);background-size:34px 15px;background-repeat:repeat-x}
+.cols .rule:nth-child(3){transform:rotate(-.4deg);border-color:var(--yel);box-shadow:6px 6px 0 var(--ink),0 0 20px rgba(234,255,0,.3)}
+.cols .rule:nth-child(3)::before{background:radial-gradient(circle at 10px -5px,var(--yel) 9px,transparent 10px);background-size:34px 15px;background-repeat:repeat-x}
+.rule b.num{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff9df0,var(--mag) 65%);color:#fff;font-family:"Dela Gothic One",sans-serif;font-size:21px;border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink),0 0 16px rgba(255,43,214,.65);transform:rotate(-8deg)}
+.rule h3{margin:12px 0 6px;font-size:19px;color:#f4ffd6}.rule p{margin:0;color:#e6dcff}
+article{max-width:780px;margin:auto}article h1{font-size:clamp(30px,6vw,46px)}
+article h2{font-size:24px;margin-top:38px}
+article p{margin:1em 0}
+.playbig{display:block;text-align:center;background:linear-gradient(160deg,#ff2bd6,#b400c8);color:#fff;font-family:"Dela Gothic One",sans-serif;font-size:20px;text-decoration:none;padding:16px;border-radius:10px;border:3.5px solid var(--acid);box-shadow:6px 6px 0 var(--ink),0 0 24px rgba(255,43,214,.6);margin:26px 0;transform:rotate(-.6deg)}
+.meta{color:var(--mut);font-size:14px}ul.tips li{margin:.5em 0}
+footer{position:relative;background:#0b0114;color:#d9ccff;padding:44px 20px 44px;border-top:4px solid var(--acid);box-shadow:0 -6px 24px rgba(141,255,0,.25)}
+footer::before{content:"";position:absolute;left:0;right:0;top:0;height:18px;pointer-events:none;background:radial-gradient(circle at 11px -5px,var(--acid) 10px,transparent 11px);background-size:38px 18px;background-repeat:repeat-x;opacity:.9}
+footer .in{max-width:1080px;margin:auto}
+footer b{font-family:"Dela Gothic One",sans-serif;color:var(--acid);font-size:19px;text-shadow:0 0 12px rgba(141,255,0,.7)}
+footer a{color:var(--cyan);font-weight:700}
+@media(max-width:900px){.tsukkomi{position:relative;top:auto;right:auto;display:inline-block;margin:20px 0 0 12px}.stamp.s2{display:none}}
+@media(max-width:640px){
+ .nav{padding:9px 14px 11px;gap:10px}.logo{font-size:19px}
+ .nav nav{gap:6px;font-size:12px}.nav nav a{padding:3px 8px;box-shadow:2.5px 2.5px 0 var(--mag)}
+ .nav nav a:nth-child(2){display:none}
+ .hero-in{padding:40px 16px 56px}
+ .stamp.s1{top:16px;right:3%}
+ .tsukkomi{font-size:18px;padding:5px 16px}
+ .lead{padding:12px 14px}
+ .grid{grid-template-columns:1fr 1fr;gap:16px}
+ .card{padding:26px 13px 15px}.card .emoji{width:54px;height:54px;font-size:31px}
+ .card h3{font-size:16px}.card p{font-size:13px}
+ .card .links{flex-direction:column;gap:8px}
+ .panel{padding:26px 17px 20px}
+ h2{box-shadow:5px 5px 0 var(--mag),0 0 20px rgba(141,255,0,.5)}
+}
+@media(max-width:400px){.grid{grid-template-columns:1fr}.grid .card:nth-child(even){transform:rotate(.6deg)}}
+@media(prefers-reduced-motion:reduce){.bubbles span,.cta{animation:none}.bubbles{display:none}html{scroll-behavior:auto}}
+/* プレビュー用: ホストの下部バーにフッターが隠れないようにする */
+body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+</style></head><body>
+<header class="site"><div class="nav"><a class="logo" href="kusoge-no-yakata/index.html">クソゲーの<b>館</b></a>
+<nav><a href="kusoge-no-yakata/index.html#games">ゲーム一覧</a><a href="kusoge-no-yakata/articles.html">読みもの</a><a href="kusoge-no-yakata/about.html">このサイトについて</a><a href="kusoge-no-yakata/contact.html">お問い合わせ</a></nav></div></header>
+
+<section class="hero"><div class="hero-in"><span class="badge">理不尽だけど、勝てる。</span>
+<h1>ようこそ、<br><span class="red">クソゲーの館</span>へ！！</h1>
+<p class="lead">ブレーキを踏むと加速する自転車。青信号でも車が来る横断歩道。ゴールが逃げるマラソン。ここは、そんな「なんでやねん」な短いブラウザゲームを置いている個人サイトです。全部スマホでそのまま遊べます。</p>
+<a class="cta" href="kusoge-no-yakata/#games">🎮 ゲーム一覧を見る</a></div></section>
+<main>
+<h2>クソゲーの館って、なに？</h2>
+<div class="panel">
+<p>「クソゲーの館」は、管理人が作った謎のゲームを公開している個人サイトです。ここでいうクソゲーとは、ただ出来の悪いゲームのことではありません。<b>理不尽さそのものが面白いゲーム</b>のことです。</p>
+<p>矢印が1秒遅れて出るダンスゲーム、箸が5回に1回すべる寿司キャッチ、99%で止まるアップデートの見守り。どれも「普通ならイライラする出来事」を、ルールとして正面から置いたゲームです。日常のイライラは避けられませんが、ゲームの中のイライラは、仕組みが分かれば攻略できます。その瞬間の気持ちよさを目指して作っています。</p>
+<p>1本あたりのプレイ時間はだいたい30秒から3分ほど。インストールは不要で、ブラウザで開いてすぐ遊べます。電車の待ち時間や、ちょっとした息抜きにどうぞ。苦情は受け付けませんが、感想は大歓迎です。</p>
+</div>
+<h2>館の3つのルール</h2>
+<div class="cols">
+<div class="rule"><b class="num">1</b><h3>理不尽、でもフェア</h3><p>理不尽な仕様はあっても、絶対にクリアできない要素は出しません。タイミングが合えば必ず成功できるよう、警告や予告を必ず入れています。</p></div>
+<div class="rule"><b class="num">2</b><h3>ルールは一定</h3><p>「5回に1回すべる」「1秒遅れる」のように、理不尽の中身は最初から決まっています。運ではなく、覚えて対応するゲームです。</p></div>
+<div class="rule"><b class="num">3</b><h3>短く、すぐ遊べる</h3><p>説明を読まなくても触れば分かる操作にしてあります。1プレイが短いので、失敗してもすぐやり直せます。</p></div>
+</div>
+<h2 id="games">ゲーム一覧（全16本）</h2>
+<p class="sub">「遊ぶ」でそのままプレイ、「紹介・攻略」で遊び方とコツが読めます。</p>
+<div class="grid"><div class="card"><div class="emoji">💃</div><span class="tag" style="background:#ffd75e">リズム</span>
+<h3>第2号：矢印が1秒遅れて出るダンスゲーム</h3><p>矢印が音楽よりきっかり1秒遅れて表示される、脳がバグるリズムゲーム。</p><div class="links"><a class="btn" href="kusoge-no-yakata/games/dance.html">▶ 遊ぶ</a><a class="btn ghost" href="kusoge-no-yakata/game-dance.html">紹介・攻略</a></div></div>
+<div class="card"><div class="emoji">🚲</div><span class="tag" style="background:#bfe3ff">アクション</span>
+<h3>第3号：ブレーキが逆のチャリ走</h3><p>ブレーキを押すと一瞬加速する自転車で500m先のゴールを目指す。</p><div class="links"><a class="btn" href="kusoge-no-yakata/games/chari.html">▶ 遊ぶ</a><a class="btn ghost" href="kusoge-no-yakata/game-chari.html">紹介・攻略</a></div></div>
+<div class="card"><div class="emoji">🍣</div><span class="tag" style="background:#ffc2da">キャッチ</span>
+<h3>第4号：箸がすべる寿司キャッチ</h3><p>落ちてくる寿司を箸で取る。ただし5回に1回、必ずすべる。</p><div class="links"><a class="btn" href="kusoge-no-yakata/games/sushi.html">▶ 遊ぶ</a><a class="btn ghost" href="kusoge-no-yakata/game-sushi.html">紹介・攻略</a></div></div>
+<div class="card"><div class="emoji">🚦</div><span class="tag" style="background:#c8f2d8">タイミング</span>
+<h3>第5号：信号が気まぐれな横断歩道</h3><p>青信号でも車が来る。でも点滅が1.8秒前に教えてくれる。</p><div class="links"><a class="btn" href="kusoge-no-yakata/games/signal.html">▶ 遊ぶ</a><a class="btn ghost" href="kusoge-no-yakata/game-signal.html">紹介・攻略</a></div></div>
+<div class="card"><div class="emoji">🏃</div><span class="tag" style="background:#ffe0b8">連打</span>
+<h3>第6号：ゴールが逃げるマラソン</h3><p>500mのゴールに近づくと、ゴールテープが後ろに下がっていく。</p><div class="links"><a class="btn" href="kusoge-no-yakata/games/marathon.html">▶ 遊ぶ</a><a class="btn ghost" href="kusoge-no-yakata/game-marathon.html">紹介・攻略</a></div></div>
+<div class="card"><div class="emoji">🎤</div><span class="tag" style="background:#e3d7ff">クイズ</span>
+<h3>ミリオンライブ ヒント当てゲーム</h3><p>39人の中から1人を、ヒントを頼りに当てるクイズゲーム。</p><div class="links"><a class="btn" href="kusoge-no-yakata/million-hint.html">▶ 遊ぶ</a><a class="btn ghost" href="kusoge-no-yakata/game-million-hint.html">紹介・攻略</a></div></div>
+<div class="card"><div class="emoji">👑</div><span class="tag" style="background:#ffd7ec">クイズ</span>
+<h3>シンデレラガールズ ヒント当てゲーム</h3><p>190人全員から1人を当てる、ミリオン版よりずっと難しい上級編。</p><div class="links"><a class="btn" href="kusoge-no-yakata/cinderella-hint.html">▶ 遊ぶ</a><a class="btn ghost" href="kusoge-no-yakata/game-cinderella-hint.html">紹介・攻略</a></div></div>
+<div class="card"><div class="emoji">🛍️</div><span class="tag" style="background:#d8f3ff">こする</span>
+<h3>レジ袋が開かない</h3><p>コンビニのレジ袋の口をこすって開ける、45秒の接客バトル。</p><div class="links"><a class="btn" href="kusoge-no-yakata/games/rezidai.html">▶ 遊ぶ</a><a class="btn ghost" href="kusoge-no-yakata/game-rezidai.html">紹介・攻略</a></div></div>
+<div class="card"><div class="emoji">🐱</div><span class="tag" style="background:#ffe9c9">守る</span>
+<h3>セーブ中に猫が電源コードへ</h3><p>セーブ99%で止まる中、電源コードに忍び寄る猫をはらいのける。</p><div class="links"><a class="btn" href="kusoge-no-yakata/games/sebu-neko.html">▶ 遊ぶ</a><a class="btn ghost" href="kusoge-no-yakata/game-sebu-neko.html">紹介・攻略</a></div></div>
+<div class="card"><div class="emoji">⭐</div><span class="tag" style="background:#fff0b8">型抜き</span>
+<h3>型抜き</h3><p>屋台の型抜きを針でなぞって削る。割れたら賞金没収。</p><div class="links"><a class="btn" href="kusoge-no-yakata/games/katanuki.html">▶ 遊ぶ</a><a class="btn ghost" href="kusoge-no-yakata/game-katanuki.html">紹介・攻略</a></div></div>
+<div class="card"><div class="emoji">💈</div><span class="tag" style="background:#d9f2e3">床屋</span>
+<h3>角刈りにするゲーム</h3><p>バリカンとハサミで、完璧な角刈りに仕上げる床屋ゲーム。</p><div class="links"><a class="btn" href="kusoge-no-yakata/games/kakugari.html">▶ 遊ぶ</a><a class="btn ghost" href="kusoge-no-yakata/game-kakugari.html">紹介・攻略</a></div></div>
+<div class="card"><div class="emoji">✏️</div><span class="tag" style="background:#ffd9d9">対戦</span>
+<h3>スマッシュする消しピン</h3><p>机の上の消しゴムを吹っ飛ばして落とす、消しピン対戦。</p><div class="links"><a class="btn" href="kusoge-no-yakata/games/keshipin.html">▶ 遊ぶ</a><a class="btn ghost" href="kusoge-no-yakata/game-keshipin.html">紹介・攻略</a></div></div>
+<div class="card"><div class="emoji">🌍</div><span class="tag" style="background:#d7e9ff">選択</span>
+<h3>地球は誕生しませんでした</h3><p>ビッグバンから現在まで、12の時代を生き残れるか。</p><div class="links"><a class="btn" href="kusoge-no-yakata/games/chikyuu.html">▶ 遊ぶ</a><a class="btn ghost" href="kusoge-no-yakata/game-chikyuu.html">紹介・攻略</a></div></div>
+<div class="card"><div class="emoji">💖</div><span class="tag" style="background:#ffe0f0">開封</span>
+<h3>推しの缶バッジが被り続ける</h3><p>全8種のブラインド缶バッジで、推しを引くまでの被り地獄。</p><div class="links"><a class="btn" href="kusoge-no-yakata/games/oshi-badge.html">▶ 遊ぶ</a><a class="btn ghost" href="kusoge-no-yakata/game-oshi-badge.html">紹介・攻略</a></div></div>
+<div class="card"><div class="emoji">📱</div><span class="tag" style="background:#e2e2ff">耐久</span>
+<h3>アップデートが99%で止まる</h3><p>99%で止まった更新を、見守り続けて完了させる耐久ゲーム。</p><div class="links"><a class="btn" href="kusoge-no-yakata/games/update99.html">▶ 遊ぶ</a><a class="btn ghost" href="kusoge-no-yakata/game-update99.html">紹介・攻略</a></div></div>
+<div class="card"><div class="emoji">👁️</div><span class="tag">脳汁・抽選</span><h3>腕に写輪眼を100個埋め込むまで帰れません</h3><p>落ちてくる眼球が正面を向いた時だけ見分け、写輪眼は腕へ、緋の目は瓶へ。100個集めるまで帰れない。</p><div class="links"><a class="btn" href="kusoge-no-yakata/games/sharingan.html">▶ 遊ぶ</a><a class="btn ghost" href="kusoge-no-yakata/game-sharingan.html">紹介・攻略</a></div></div></div>
+<h2>読みもの</h2>
+<div class="grid">
+<div class="card"><div class="emoji">📝</div><h3>クソゲーの作り方</h3><p>理不尽なのに面白いゲームはどう作るのか。館の制作方針をまとめました。</p><div class="links"><a class="btn ghost" href="kusoge-no-yakata/article-how-to-make.html">読む</a></div></div>
+<div class="card"><div class="emoji">🎯</div><h3>遊び方まとめ・攻略のコツ</h3><p>全ゲーム共通のコツと、初心者におすすめの順番を紹介します。</p><div class="links"><a class="btn ghost" href="kusoge-no-yakata/article-tips.html">読む</a></div></div>
+<div class="card"><div class="emoji">😤</div><h3>日常のイライラをゲームにする</h3><p>レジ袋、セーブ中の猫、99%の更新。題材の見つけ方について書きました。</p><div class="links"><a class="btn ghost" href="kusoge-no-yakata/article-ideas.html">読む</a></div></div>
+<div class="card"><div class="emoji">🏆</div><h3>称号と結果カードの楽しみ方</h3><p>結果カードをスクショして比べ合う、館流の遊び方です。</p><div class="links"><a class="btn ghost" href="kusoge-no-yakata/article-result.html">読む</a></div></div>
+</div>
+<h2>はじめての人へ</h2>
+<div class="panel"><p>どれから遊ぶか迷ったら、まずは「信号が気まぐれな横断歩道」がおすすめです。7歩で終わるので、館の理不尽さとフェアさが一番早く分かります。慣れてきたら「矢印が1秒遅れて出るダンスゲーム」で脳をバグらせて、最後に「型抜き」で賞金を持って帰るか欲張るか悩んでください。</p>
+<p>各ゲームの紹介ページには、遊び方と攻略のコツを書いてあります。詰まったらそちらもどうぞ。</p></div>
+</main>
+<footer><div class="in"><p><b>クソゲーの館</b> — 理不尽だけど、タイミングが合えば勝てる。そんな短いブラウザゲームを置いている個人サイトです。</p>
+<p><a href="kusoge-no-yakata/index.html">トップ</a> ／ <a href="kusoge-no-yakata/articles.html">読みもの</a> ／ <a href="kusoge-no-yakata/about.html">このサイトについて</a> ／ <a href="kusoge-no-yakata/privacy.html">プライバシーポリシー</a> ／ <a href="kusoge-no-yakata/contact.html">お問い合わせ</a></p>
+<p>© クソゲーの館</p></div></footer></body></html>
